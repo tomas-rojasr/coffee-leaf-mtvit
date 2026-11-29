@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#235c3b">
+  <title>Prueba móvil del modelo</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+  <link rel="icon" href="iconos/icono-192.png">
+  <meta name="apple-mobile-web-app-title" content="Coffee Leaf">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="sobre">Coffee Leaf · prueba de concepto</p>
+      <h1>Diagnóstico en el teléfono</h1>
+      <p class="tenue">El modelo se ejecuta dentro del navegador, sin enviar la foto a ningún servidor.</p>
+    </header>
+
+    <nav class="ep" aria-label="Motor de ejecución">
+      <a href="./?ep=auto" data-ep="auto">Automático</a>
+      <a href="?ep=webgpu" data-ep="webgpu">WebGPU</a>
+      <a href="?ep=wasm" data-ep="wasm">CPU</a>
+    </nav>
+    <nav class="ep dos" aria-label="Precisión del modelo">
+      <a href="./?precision=fp32" data-precision="fp32">Precisión completa (99 MB)</a>
+      <a href="?precision=fp16" data-precision="fp16">Media precisión (50 MB)</a>
+    </nav>
+    <nav class="ep" aria-label="Hilos de la CPU">
+      <a href="./?hilos=0" data-hilos="0">Hilos: auto (SAM: 4)</a>
+      <a href="?hilos=2" data-hilos="2">2 hilos</a>
+      <a href="?hilos=4" data-hilos="4">4 hilos</a>
+    </nav>
+    <p class="tenue pequeno">Para comparar de forma limpia: elige, cierra la app del todo (desliza hacia arriba en el selector de apps) y vuelve a abrirla. Cada cambio recarga la página y Safari tarda en liberar la memoria de la carga anterior.</p>
+
+    <section class="tarjeta">
+      <p id="estado" role="status" aria-live="polite">Cargando…</p>
+      <progress id="progreso" max="1" value="0"></progress>
+      <fieldset class="modo">
+        <legend>Tipo de foto</legend>
+        <label class="interruptor"><input type="radio" name="modo" value="fondo" checked> Hojas sobre fondo uniforme (papel, mesa)</label>
+        <label class="interruptor"><input type="radio" name="modo" value="planta"> Hojas en la planta (separa cada hoja con SAM, hasta un minuto)</label>
+      </fieldset>
+      <label class="boton principal">
+        <input id="foto" type="file" accept="image/*" disabled>
+        Tomar o elegir foto
+      </label>
+      <p class="tenue pequeno">Motor: <span id="ep"></span>. <span id="estadoSam">SAM: comprobando…</span></p>
+      <button id="descargarSam" class="boton secundario" hidden disabled>Descargar SAM para usar sin conexión (149 MB)</button>
+    </section>
+
+    <section id="vista" class="tarjeta" hidden>
+      <div class="imagen">
+        <canvas id="resultado" aria-label="Foto con la segmentación"></canvas>
+        <canvas id="original" aria-label="Foto original" hidden></canvas>
+      </div>
+      <label class="interruptor"><input id="segmentacion" type="checkbox" checked> Mostrar segmentación</label>
+      <ul class="leyenda">
+        <li><i style="--c: rgb(60 220 60)"></i>Hoja</li>
+        <li><i style="--c: rgb(255 140 0)"></i>Cercospora</li>
+        <li><i style="--c: rgb(255 230 0)"></i>Minador</li>
+        <li><i style="--c: rgb(170 70 255)"></i>Phoma</li>
+        <li><i style="--c: rgb(230 30 30)"></i>Roya</li>
+      </ul>
+      <div id="diagnostico"></div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Medición</h2>
+      <div class="acciones">
+        <button id="latencia" class="boton" disabled>Medir velocidad (10 análisis)</button>
+        <button id="verificar" class="boton" disabled>Verificar con 30 imágenes de test</button>
+        <button id="verificarSam" class="boton" disabled>Verificar SAM (fotos en la planta)</button>
+        <button id="copiar" class="boton">Copiar informe</button>
+        <button id="borrar" class="boton secundario" disabled>Borrar modelo guardado</button>
+        <button id="borrarCierres" class="boton secundario">Borrar historial de cierres</button>
+      </div>
+      <details>
+        <summary>Ajustes de SAM (no recargan la página)</summary>
+        <label class="interruptor">Puntos por lote del decodificador
+          <select id="samLote"><option>1</option><option>4</option><option selected>8</option><option>16</option></select>
+        </label>
+        <label class="interruptor"><input id="samEnPagina" type="checkbox"> Correr SAM en la página (sin Web Worker)</label>
+        <label class="interruptor"><input id="samLiberar" type="checkbox"> Soltar PVTv2 mientras corre SAM (menos memoria, más tiempo)</label>
+        <label class="interruptor"><input id="samCodificadorGpu" type="checkbox"> Codificador de SAM también en WebGPU (con el motor WebGPU; en el iPhone, SAM en WebGPU cierra la app)</label>
+      </details>
+      <details>
+        <summary>Ver informe</summary>
+        <pre id="informe"></pre>
+      </details>
+    </section>
+    <p class="tenue pequeno version">Versión <span id="version"></span></p>
+  </main>
+</body>
+</html>

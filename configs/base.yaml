@@ -1,0 +1,35 @@
+# Configuracion base de entrenamiento (src/entrenar.py). Cualquier clave se puede
+# sobrescribir con --set clave=valor. Rutas relativas a la raiz del repo.
+
+# --- Datos ---
+export_dir: Datasets/RoboflowExport_v2   # export COCO de Roboflow (imagenes + anotaciones)
+manifest: data/pool_final.csv            # clase, split y grupo de hoja por imagen
+parches_dir: data/parches_roboflow_v2    # correcciones aplicadas al export
+img_size: 224
+fraccion_train: 1.0        # < 1 para el random search (subconjunto estratificado por clase)
+semilla_subconjunto: 0
+
+# --- Modelo ---
+backbone: vit              # vit | deit | swin | pvtv2 (ver src/modelo.py)
+preentrenado: true         # pesos ImageNet de timm + fine-tuning
+
+# --- Entrenamiento (hiperparametros de la tesis: AdamW, CE + CE+Dice, 100 epocas, paciencia 10) ---
+epocas: 100
+paciencia: 10
+batch_size: 16
+lr: 1.0e-4                 # backbone
+mult_lr_cabezas: 10.0      # las cabezas parten desde cero: lr * 10
+weight_decay: 1.0e-4
+epocas_warmup: 1
+peso_clf: 1.0
+peso_seg: 1.0
+peso_dice: 1.0
+semilla: 42
+amp: true                  # precision mixta (solo GPU)
+
+# --- Ejecucion ---
+num_workers: 4
+max_lotes: null            # limitar lotes por epoca (solo pruebas rapidas)
+guardar_checkpoint: true
+salida: outputs/corridas
+nombre: null               # null = <backbone>_<img_size>_<fecha>

@@ -1,0 +1,8 @@
+# Se regeneran con `npm install` y `npm run preparar` (README.md)
+node_modules/
+vendor/
+modelo/
+# Certificados locales (crear_certificados.sh): nunca al repo
+certs/
+# Referencia del modo "Verificar" (scripts/preparar_verificacion_movil.py): copias del dataset
+verificacion/

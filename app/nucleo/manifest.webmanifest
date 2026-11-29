@@ -1,0 +1,17 @@
+{
+  "name": "Coffee Leaf · prueba móvil",
+  "short_name": "Coffee Leaf",
+  "description": "Diagnóstico de enfermedades en hojas de café dentro del teléfono (prueba de concepto).",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f1e8",
+  "theme_color": "#235c3b",
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

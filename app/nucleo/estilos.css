@@ -1,0 +1,103 @@
+/* Misma paleta que app/frontend (marfil / verde cafetal), con modo oscuro */
+:root {
+  --fondo: #f4f1e8;
+  --superficie: #fffdf8;
+  --texto: #1e2820;
+  --tenue: #5d675e;
+  --borde: #d9d8cc;
+  --primario: #235c3b;
+  --primario-claro: #dfeade;
+  --primario-texto: #ffffff;
+  --peligro: #b3261e;
+  --radio: 12px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #141a16;
+    --superficie: #1c241f;
+    --texto: #e8ece6;
+    --tenue: #a3ada4;
+    --borde: #33403a;
+    --primario: #7fbf8f;
+    --primario-claro: #24382b;
+    --primario-texto: #0f1a13;
+    --peligro: #f2b8b5;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 16px;
+}
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 1.1rem; margin: 0 0 12px; }
+.sobre { margin: 0; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--primario); font-weight: 600; }
+.tenue { color: var(--tenue); margin: 0; }
+.pequeno { font-size: .875rem; }
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+#estado { margin: 0; font-weight: 500; }
+#estado[data-tipo="error"] { color: var(--peligro); }
+#estado[data-tipo="ok"] { color: var(--primario); }
+progress { width: 100%; accent-color: var(--primario); }
+
+.ep { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; }
+.ep a { padding: 10px; text-align: center; color: var(--texto); text-decoration: none; background: var(--superficie); font-size: .9rem; }
+.ep a[aria-current="true"] { background: var(--primario); color: var(--primario-texto); font-weight: 600; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 18px;
+  border-radius: var(--radio); border: 1px solid var(--primario);
+  background: var(--superficie); color: var(--primario);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.boton.principal { background: var(--primario); color: var(--primario-texto); }
+.boton.secundario { border-color: var(--borde); color: var(--tenue); }
+.boton:disabled, .boton:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+.boton input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.acciones { display: grid; gap: 8px; }
+
+.imagen canvas { width: 100%; height: auto; display: block; border-radius: 8px; }
+.interruptor { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.interruptor input { width: 22px; height: 22px; accent-color: var(--primario); }
+.leyenda { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .875rem; }
+.leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+
+#diagnostico .clase { font-size: 1.4rem; font-weight: 700; margin: 0; }
+.hojas { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.hojas li { display: grid; gap: 2px; }
+.hojas p { margin: 0; }
+#diagnostico dl { margin: 8px 0 0; display: grid; gap: 6px; }
+#diagnostico dl div { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; }
+#diagnostico dt { color: var(--tenue); }
+#diagnostico dd { margin: 0; }
+
+details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+pre { font-size: .75rem; white-space: pre-wrap; word-break: break-word; max-height: 50vh; overflow: auto; background: var(--fondo); padding: 12px; border-radius: 8px; }
+.version { text-align: center; }
+.ep.dos { grid-template-columns: 1fr 1fr; }
+
+.modo { border: 1px solid var(--borde); border-radius: var(--radio); margin: 12px 0; padding: 4px 12px 8px; }
+.modo legend { font-weight: 600; padding: 0 4px; }
+select { min-height: 36px; font: inherit; }

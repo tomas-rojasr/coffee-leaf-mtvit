@@ -1,0 +1,49 @@
+# Lo que se publica en GitHub es el aplicativo (app/), el código del modelo (src/, configs/),
+# los scripts de exportación y verificación, y los manifests livianos (data/). Todo lo demás
+# (datasets, investigación, contexto del proyecto, documento de grado, fotos, salidas) vive solo
+# en el computador. Por eso la raíz funciona como lista blanca: lo que no está aquí no se sube.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/requirements.txt
+!/app/
+!/src/
+!/configs/
+!/data/
+!/scripts/
+!/docs/
+
+# --- app/: solo el aplicativo ---
+/app/backend/
+/app/respaldo_modo_tecnico/
+/app/requirements.txt
+NOTAS_DESARROLLO.md
+
+# --- docs/: solo el diagrama del proceso ---
+/docs/*
+!/docs/diagrams/
+/docs/diagrams/*.md
+
+# --- scripts/: fuera los del documento de grado y los de empaquetado para uso interno ---
+/scripts/cifras_*.py
+/scripts/figuras_*.py
+/scripts/figura_arquitectura_app.py
+/scripts/corregir_version_gdocs.py
+/scripts/documento_a_texto.py
+/scripts/editar_documento.py
+/scripts/generar_requerimientos.py
+/scripts/paginas_toc*.py
+/scripts/verificar_modelo_8.py
+/scripts/empaquetar_entrenamiento.py
+/scripts/empaquetar_app_windows.py
+
+# --- Generados (se rehacen con npm install / npm run preparar / npm run build) ---
+node_modules/
+dist/
+
+# --- Python y sistema ---
+__pycache__/
+*.pyc
+.venv*/
+.DS_Store
